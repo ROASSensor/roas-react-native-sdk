@@ -75,8 +75,9 @@ the example is prepared for it.
 
 ### Deliberate non-goals
 
-- **Native Android 0.1.10 is the pin** (bridge 0.1.8, Maven Central since
-  2026-10-24): 0.1.8's `referrer_source="deeplink"` and `verifyPurchase()`,
+- **Native Android 0.1.12 is the pin** (bridge 0.1.9, Maven Central since
+  2026-11-18): 0.1.12 adds Meta's own install referrer (`metaAppId`), on top of
+  0.1.8's `referrer_source="deeplink"` and `verifyPurchase()`,
   plus the real default collector (`core.roassensor.com`) and `track()`
   props that no longer drop the event on a NaN. The 0.1.7 OEM-authority/VPN work described in older
   notes is still not in it; see "The Android pin" below for what that costs
@@ -84,7 +85,7 @@ the example is prepared for it.
   Play-install path).
 - **Not published to npm.** A customer app installs it as a git tag, exactly as
   Flutter customers install `roas_flutter`:
-  `npm install github:rishabhrk2345/react-native-roas#v0.1.8` — which is what
+  `npm install github:rishabhrk2345/react-native-roas#v0.1.9` — which is what
   the panel's Setup page prints. A git install lands as a real directory in the
   app's `node_modules`, so none of the `file:`-link Metro configuration under
   "Install" applies to it.
@@ -96,7 +97,7 @@ the example is prepared for it.
   it was pointed at a cleartext host a release build refuses, so no beacon from
   the *minified* build has been inspected yet. Point `ROAS_BASE_URL` at HTTPS,
   `assembleRelease`, and read `app_set_id_hash` off the install row.
-- **`v0.1.8`** is the tag a customer app should pin: native Android 0.1.10
+- **`v0.1.9`** is the tag a customer app should pin: native Android 0.1.12
   from Central and iOS `RoasSensor` 0.1.15 named by the app's Podfile, the
   first iOS release that does not crash on a NaN in `track()`. `v0.1.7`
   (Android 0.1.8, iOS 0.1.10) still builds but carries that crash. `v0.1.6.1` (same natives as v0.1.6 plus the
@@ -442,7 +443,7 @@ For a customer app, pin the git tag — the panel's Setup page prints this line
 with the right version:
 
 ```bash
-npm install github:rishabhrk2345/react-native-roas#v0.1.8
+npm install github:rishabhrk2345/react-native-roas#v0.1.9
 ```
 
 For working on the bridge itself, link it locally instead:
