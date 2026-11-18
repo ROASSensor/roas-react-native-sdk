@@ -119,13 +119,23 @@ export const Roas = {
    * a priming screen; the SDK binds the IDFA at that point either way, so
    * deferring costs nothing. Ignored on Android, which has no ATT.
    *
-   * @param {{ publicKey: string, customerUserId?: string, baseUrl?: string, appSecret?: string, requestTrackingAuthorization?: boolean }} options
+   * `metaAppId` is **Android only** (native 0.1.12+): the Facebook app id of the
+   * Meta app that runs this app's install ads, the same app whose Install
+   * Referrer Decryption Key you saved in ROASSensor (Attribution). With it the
+   * first launch also reads Meta's own install referrer from the Facebook /
+   * Instagram app, which sees an install after an ad was only *viewed*, or
+   * tapped in an earlier session, as well as the same-session taps Google Play's
+   * referrer carries. Ignored on iOS, which has no such referrer, and when
+   * omitted.
+   *
+   * @param {{ publicKey: string, customerUserId?: string, baseUrl?: string, appSecret?: string, metaAppId?: string, requestTrackingAuthorization?: boolean }} options
    */
   initialize({
     publicKey,
     customerUserId,
     baseUrl,
     appSecret,
+    metaAppId,
     requestTrackingAuthorization = true,
   } = {}) {
     assertLinked();
@@ -134,6 +144,7 @@ export const Roas = {
       customerUserId,
       baseUrl,
       appSecret,
+      metaAppId,
       requestTrackingAuthorization,
     });
   },

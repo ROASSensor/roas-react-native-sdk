@@ -36,6 +36,7 @@ describe('initialize', () => {
       customerUserId: 'user-42',
       baseUrl: 'https://collector.example.com',
       appSecret: 'shh',
+      metaAppId: '1234567890',
       requestTrackingAuthorization: false,
     });
 
@@ -45,6 +46,7 @@ describe('initialize', () => {
       customerUserId: 'user-42',
       baseUrl: 'https://collector.example.com',
       appSecret: 'shh',
+      metaAppId: '1234567890',
       requestTrackingAuthorization: false,
     });
   });
@@ -61,6 +63,7 @@ describe('initialize', () => {
       customerUserId: undefined,
       baseUrl: undefined,
       appSecret: undefined,
+      metaAppId: undefined,
       requestTrackingAuthorization: true,
     });
   });

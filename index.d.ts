@@ -28,6 +28,16 @@ export interface RoasInitializeOptions {
    */
   appSecret?: string;
   /**
+   * **Android only** (native 0.1.12+) — the Facebook app id of the Meta app that
+   * runs this app's install ads, the same app whose Install Referrer Decryption
+   * Key you saved in ROASSensor (Attribution). With it the first launch also
+   * reads Meta's own install referrer from the Facebook / Instagram app, which
+   * sees an install after an ad was only *viewed*, or tapped in an earlier
+   * session, as well as the same-session taps Google Play's referrer carries.
+   * Ignored on iOS, and when omitted.
+   */
+  metaAppId?: string;
+  /**
    * **iOS only** — show the App Tracking Transparency prompt on first launch.
    * Ignored on Android, which has no ATT.
    *

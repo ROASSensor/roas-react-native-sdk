@@ -118,6 +118,9 @@ class RoasReactModule(reactContext: ReactApplicationContext) :
         val customerUserId = options.getStringOrNull("customerUserId")
         val baseUrl = options.getStringOrNull("baseUrl")
         val appSecret = options.getStringOrNull("appSecret")
+        // Meta's own install referrer (native 0.1.12+): the Facebook app id of the
+        // Meta app that runs this app's install ads. Null = Google Play's referrer only.
+        val metaAppId = options.getStringOrNull("metaAppId")
         // options may also carry `requestTrackingAuthorization`, which is read
         // only by the iOS half — ATT does not exist here. Deliberately ignored
         // rather than rejected, so one JS call site works on both platforms.
@@ -136,6 +139,7 @@ class RoasReactModule(reactContext: ReactApplicationContext) :
                 customerUserId = customerUserId,
                 baseUrl = baseUrl,
                 appSecret = appSecret,
+                metaAppId = metaAppId,
             )
         } else {
             Roas.initialize(
@@ -143,6 +147,7 @@ class RoasReactModule(reactContext: ReactApplicationContext) :
                 publicKey = publicKey,
                 customerUserId = customerUserId,
                 appSecret = appSecret,
+                metaAppId = metaAppId,
             )
         }
         promise.resolve(null)
