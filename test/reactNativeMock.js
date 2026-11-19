@@ -25,6 +25,7 @@ function nativeModule() {
     track: jest.fn(() => Promise.resolve(null)),
     handleDeepLink: jest.fn(() => Promise.resolve(null)),
     setLogLevel: jest.fn(() => Promise.resolve(null)),
+    setGoogleConsent: jest.fn(() => Promise.resolve(null)),
     requestTracking: jest.fn(() => Promise.resolve(null)),
     updateConversionValue: jest.fn(() => Promise.resolve(null)),
     verifyPurchase: jest.fn(() => Promise.resolve(null)),

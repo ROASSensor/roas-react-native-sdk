@@ -51,6 +51,13 @@ export interface RoasInitializeOptions {
   requestTrackingAuthorization?: boolean;
 }
 
+export interface RoasGoogleConsentOptions {
+  /** May this person's data be sent to Google for advertising? `false` and nothing about them is sent. */
+  adUserData: boolean;
+  /** May it be used for personalised advertising? `false` and they are measured, not personalised. */
+  adPersonalization: boolean;
+}
+
 export interface RoasIdentifyOptions {
   email?: string;
   phone?: string;
@@ -157,6 +164,12 @@ export declare const Roas: {
   verifyPurchase(options: RoasVerifyPurchaseOptions): Promise<void>;
   handleDeepLink(url: string): Promise<void>;
   setLogLevel(level: RoasLogLevelValue): Promise<void>;
+  /**
+   * **Android only** (native 0.1.11+; resolves without doing anything on iOS) — relay the person's
+   * Google consent choices. Needed for people in the EU, the EEA and the UK when you measure Google
+   * App campaigns; persisted, so they answer once. Best called before `initialize`.
+   */
+  setGoogleConsent(options: RoasGoogleConsentOptions): Promise<void>;
   /** **iOS only** (a no-op on Android). Resolves once the user has answered. */
   requestTracking(): Promise<void>;
   /** **iOS only** (a no-op on Android). `value` is the fine value, 0–63. */

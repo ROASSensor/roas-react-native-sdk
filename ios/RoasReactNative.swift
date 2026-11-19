@@ -157,6 +157,17 @@ class RoasReactNative: RCTEventEmitter {
         Roas.requestTrackingAuthorization { resolve(nil) }
     }
 
+    /// Android only: Google App campaigns are measured on Android, and the iOS SDK has no Google
+    /// consent state. Resolves without doing anything so the same JS call works on both platforms.
+    @objc(setGoogleConsent:resolver:rejecter:)
+    func setGoogleConsent(
+        _ options: NSDictionary,
+        resolver resolve: @escaping RCTPromiseResolveBlock,
+        rejecter reject: @escaping RCTPromiseRejectBlock
+    ) {
+        resolve(nil)
+    }
+
     /// Report a SKAdNetwork conversion value — the only post-install signal
     /// that reaches an ad network for a user who denied ATT, which is most of
     /// them.

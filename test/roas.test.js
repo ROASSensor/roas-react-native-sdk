@@ -178,6 +178,22 @@ test('setLogLevel forwards the constant the native enum expects', async () => {
   expect(native.setLogLevel).toHaveBeenCalledWith('DEBUG');
 });
 
+describe('setGoogleConsent', () => {
+  // Android-only natively; iOS resolves without doing anything, so index.js calls through on every
+  // platform (see the note above the iOS-only suite).
+  test('sends both answers as named entries', async () => {
+    await Roas.setGoogleConsent({ adUserData: true, adPersonalization: false });
+
+    expect(native.setGoogleConsent).toHaveBeenCalledWith({ adUserData: true, adPersonalization: false });
+  });
+
+  test('a denial stays false and is never dropped', async () => {
+    await Roas.setGoogleConsent({ adUserData: false, adPersonalization: false });
+
+    expect(native.setGoogleConsent).toHaveBeenCalledWith({ adUserData: false, adPersonalization: false });
+  });
+});
+
 describe('iOS-only methods call through on every platform', () => {
   // Android resolves each of these with an explicit null rather than not
   // defining them, so one JS call site works on both platforms. A JS-side

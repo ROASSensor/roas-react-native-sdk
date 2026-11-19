@@ -192,6 +192,22 @@ class RoasReactModule(reactContext: ReactApplicationContext) :
         promise.resolve(null)
     }
 
+    /**
+     * Google's consent-mode answers (native 0.1.11+). Both are required: a missing one is a call
+     * that cannot say what the person chose, so it is refused rather than guessed.
+     */
+    @ReactMethod
+    fun setGoogleConsent(options: ReadableMap, promise: Promise) {
+        if (!options.hasKey("adUserData") || options.isNull("adUserData") ||
+            !options.hasKey("adPersonalization") || options.isNull("adPersonalization")
+        ) {
+            promise.reject("MISSING_ARG", "adUserData and adPersonalization are required")
+            return
+        }
+        Roas.setGoogleConsent(options.getBoolean("adUserData"), options.getBoolean("adPersonalization"))
+        promise.resolve(null)
+    }
+
     @ReactMethod
     fun identify(options: ReadableMap, promise: Promise) {
         Roas.identify(
