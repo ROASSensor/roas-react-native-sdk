@@ -85,7 +85,7 @@ the example is prepared for it.
   Play-install path).
 - **Not published to npm.** A customer app installs it as a git tag, exactly as
   Flutter customers install `roas_flutter`:
-  `npm install github:rishabhrk2345/react-native-roas#v0.1.10` — which is what
+  `npm install github:ROASSensor/roas-react-native-sdk#v0.1.10` — which is what
   the panel's Setup page prints. A git install lands as a real directory in the
   app's `node_modules`, so none of the `file:`-link Metro configuration under
   "Install" applies to it.
@@ -443,7 +443,7 @@ For a customer app, pin the git tag — the panel's Setup page prints this line
 with the right version:
 
 ```bash
-npm install github:rishabhrk2345/react-native-roas#v0.1.10
+npm install github:ROASSensor/roas-react-native-sdk#v0.1.10
 ```
 
 For working on the bridge itself, link it locally instead:
@@ -504,7 +504,7 @@ find a specification for RoasSensor" until you name the source in your app's
 ```ruby
 target 'YourApp' do
   # ...
-  pod 'RoasSensor', :git => 'https://github.com/rishabhrk2345/Roas-ios-SDK.git', :tag => '0.1.15'
+  pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.15'
   # or, for local dev against a checkout:
   # pod 'RoasSensor', :path => '../../sdk-ios'
   use_react_native!(...)
@@ -735,7 +735,7 @@ payload each fail exactly one test and nothing else.
 with — `App.tsx` has the same buttons as the native Kotlin sample and the
 Flutter sample, so all three are easy to compare side by side.
 
-It lives **inside this repo**, mirroring `roas-sensor-flutter/example/`, and
+It lives **inside this repo**, mirroring `roas-flutter-sdk/example/`, and
 depends on its own parent via `"react-native-roas": "file:.."` — the npm
 equivalent of that plugin's `roas_flutter: path: ../`. It used to be a separate
 `RoasRnTest` folder beside this one, which meant the README, `metro.config.js`

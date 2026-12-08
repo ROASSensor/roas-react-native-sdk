@@ -1,6 +1,6 @@
 /**
  * The React Native twin of sample/MainActivity.kt in the native
- * roas-android-sdk repo and roas-sensor-flutter/example/lib/main.dart — same
+ * roas-android-sdk repo and roas-flutter-sdk/example/lib/main.dart — same
  * buttons, same values to fill in, so all three are easy to compare.
  *
  * Nothing to fill in HERE: the backend URL, site key and signing secret come
@@ -219,7 +219,7 @@ function AppContent() {
           explicit native no-op — that is the bridge's design (index.js never
           branches on platform), and seeing them resolve to null on Android is
           itself worth being able to check. Mirrors the ATT and appAccountToken
-          buttons in roas-sensor-flutter's example. */}
+          buttons in roas-flutter-sdk's example. */}
       <View style={styles.row}>
         <Button
           title="iOS: request ATT"

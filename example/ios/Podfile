@@ -26,7 +26,7 @@ target 'RoasRnTest' do
   #
   # which reads like a broken bridge and is really a missing source.
   #
-  # LIVE rather than commented out, matching roas-sensor-flutter's example
+  # LIVE rather than commented out, matching roas-flutter-sdk's example
   # Podfile. It used to be commented with a machine-specific :path, which made
   # the documented first step on a Mac "edit this file before anything can
   # build" — against a path that only ever existed on one laptop.
@@ -51,7 +51,7 @@ target 'RoasRnTest' do
   # (ITMS-91053 without it), stops SKAdNetwork registration resetting the
   # conversion value on every launch, and drops the boot-time API. Every tag is
   # minted on a Mac after the SDK's own tests pass.
-  pod 'RoasSensor', :git => 'https://github.com/rishabhrk2345/Roas-ios-SDK.git', :tag => '0.1.15'
+  pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.15'
 
   # For local development against a checkout of sdk-ios instead, comment the
   # line above and point this at wherever you placed it:

@@ -44,7 +44,7 @@
 	     a first launch on a device would have crashed rather than degraded. The
 	     SDK asks ~0.6s after configure() unless the app passes
 	     requestTrackingAuthorization: false, so the default path hits this on
-	     launch one. Same wording as roas-sensor-flutter's example, so someone
+	     launch one. Same wording as roas-flutter-sdk's example, so someone
 	     comparing the two apps sees one product. -->
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Used to measure which ads brought you here.</string>
