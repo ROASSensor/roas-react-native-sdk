@@ -268,6 +268,13 @@ class RoasReactModule(reactContext: ReactApplicationContext) :
     }
 
     @ReactMethod
+    fun registerPushToken(token: String, promise: Promise) {
+        // The FCM registration token; the native SDK ignores a blank one.
+        Roas.registerPushToken(token)
+        promise.resolve(null)
+    }
+
+    @ReactMethod
     fun setLogLevel(level: String, promise: Promise) {
         Roas.setLogLevel(runCatching { RoasLogLevel.valueOf(level) }.getOrDefault(RoasLogLevel.ERROR))
         promise.resolve(null)

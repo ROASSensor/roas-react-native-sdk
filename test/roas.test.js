@@ -170,6 +170,16 @@ test('handleDeepLink forwards the raw url unmodified', async () => {
   expect(native.handleDeepLink).toHaveBeenCalledWith(url);
 });
 
+test('registerPushToken forwards the trimmed token and skips a blank one', async () => {
+  await Roas.registerPushToken('  fcm-token-123  ');
+  expect(native.registerPushToken).toHaveBeenCalledWith('fcm-token-123');
+
+  native.registerPushToken.mockClear();
+  await Roas.registerPushToken('   ');
+  await Roas.registerPushToken(undefined);
+  expect(native.registerPushToken).not.toHaveBeenCalled();
+});
+
 test('setLogLevel forwards the constant the native enum expects', async () => {
   await Roas.setLogLevel(RoasLogLevel.DEBUG);
 
@@ -375,6 +385,7 @@ describe('when the native module is not linked', () => {
     ['identify', () => Unlinked.identify({ email: 'a@b.c' })],
     ['track', () => Unlinked.track('add_to_cart')],
     ['handleDeepLink', () => Unlinked.handleDeepLink('https://x?rsclid=1')],
+    ['registerPushToken', () => Unlinked.registerPushToken('token')],
     ['setLogLevel', () => Unlinked.setLogLevel('DEBUG')],
     ['requestTracking', () => Unlinked.requestTracking()],
     ['updateConversionValue', () => Unlinked.updateConversionValue(1)],

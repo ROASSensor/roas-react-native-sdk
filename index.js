@@ -340,6 +340,21 @@ export const Roas = {
   },
 
   /**
+   * Registers the device's push token so uninstalls can be measured. Pass the
+   * FCM registration token on Android and the APNs device token (hex text) on
+   * iOS, and call it again whenever the token changes. Nothing is shown to the
+   * user. On iOS an FCM token is rejected (INVALID_ARG). A blank token resolves
+   * without doing anything.
+   * @param {string} token
+   */
+  registerPushToken(token) {
+    assertLinked();
+    const value = typeof token === 'string' ? token.trim() : '';
+    if (!value) return Promise.resolve();
+    return RoasReactNative.registerPushToken(value);
+  },
+
+  /**
    * Controls how much the native SDK writes to Logcat (Android) / the
    * console (iOS). Defaults to RoasLogLevel.ERROR on the native side.
    * @param {string} level one of the RoasLogLevel constants

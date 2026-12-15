@@ -75,7 +75,7 @@ the example is prepared for it.
 
 ### Deliberate non-goals
 
-- **Native Android 0.1.12 is the pin** (bridge 0.1.10, Maven Central since
+- **Native Android 0.1.12 is the pin** (since bridge 0.1.10, Maven Central since
   2026-11-18): 0.1.12 adds Meta's own install referrer (`metaAppId`), on top of
   0.1.8's `referrer_source="deeplink"` and `verifyPurchase()`,
   plus the real default collector (`core.roassensor.com`) and `track()`
@@ -85,7 +85,7 @@ the example is prepared for it.
   Play-install path).
 - **Not published to npm.** A customer app installs it as a git tag, exactly as
   Flutter customers install `roas_flutter`:
-  `npm install github:ROASSensor/roas-react-native-sdk#v0.1.10` — which is what
+  `npm install github:ROASSensor/roas-react-native-sdk#v0.1.11` — which is what
   the panel's Setup page prints. A git install lands as a real directory in the
   app's `node_modules`, so none of the `file:`-link Metro configuration under
   "Install" applies to it.
@@ -97,7 +97,7 @@ the example is prepared for it.
   it was pointed at a cleartext host a release build refuses, so no beacon from
   the *minified* build has been inspected yet. Point `ROAS_BASE_URL` at HTTPS,
   `assembleRelease`, and read `app_set_id_hash` off the install row.
-- **`v0.1.10`** is the tag a customer app should pin: native Android 0.1.12
+- **`v0.1.11`** is the tag a customer app should pin (it adds `registerPushToken`): native Android 0.1.12
   from Central and iOS `RoasSensor` 0.1.15 named by the app's Podfile, the
   first iOS release that does not crash on a NaN in `track()`. `v0.1.7`
   (Android 0.1.8, iOS 0.1.10) still builds but carries that crash. `v0.1.6.1` (same natives as v0.1.6 plus the
@@ -443,7 +443,7 @@ For a customer app, pin the git tag — the panel's Setup page prints this line
 with the right version:
 
 ```bash
-npm install github:ROASSensor/roas-react-native-sdk#v0.1.10
+npm install github:ROASSensor/roas-react-native-sdk#v0.1.11
 ```
 
 For working on the bridge itself, link it locally instead:
@@ -616,6 +616,20 @@ await Roas.setGoogleConsent({ adUserData: true, adPersonalization: false });
 
 A person who declines `adUserData` is never sent to Google. For people in those regions nothing is sent
 until **both** answers have been given. It resolves without doing anything on iOS.
+
+### Uninstall measurement (bridge 0.1.11+, optional)
+
+Give the SDK the device's push token and ROAS Sensor can estimate uninstalls: a daily check asks Firebase
+(Android) or Apple (iOS) whether the token is still alive. Pass the **FCM registration token on Android**
+and the **APNs device token on iOS** (hex text), and call it again whenever the token changes:
+
+```js
+await Roas.registerPushToken(token);
+```
+
+Nothing is shown to the user. On iOS a Firebase token is rejected (`INVALID_ARG`), because Apple's service
+only knows its own device token. A blank token resolves and does nothing. The panel also needs your
+Firebase service account (Android) or APNs key (iOS) on the app's SDK tab before any uninstall is counted.
 
 ### Binding a purchase to the install (do this, or revenue is orphaned)
 

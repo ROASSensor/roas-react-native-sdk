@@ -281,6 +281,21 @@ class RoasReactNative: RCTEventEmitter {
         resolve(nil)
     }
 
+    @objc(registerPushToken:resolver:rejecter:)
+    func registerPushToken(
+        _ token: String,
+        resolver resolve: @escaping RCTPromiseResolveBlock,
+        rejecter reject: @escaping RCTPromiseRejectBlock
+    ) {
+        // The APNs device token as hex text (see `registerPushToken` in index.js).
+        guard let data = roasApnsTokenData(fromHex: token) else {
+            reject("INVALID_ARG", "On iOS pass the APNs device token as hex text, not an FCM token", nil)
+            return
+        }
+        Roas.registerPushToken(data)
+        resolve(nil)
+    }
+
     @objc(setLogLevel:resolver:rejecter:)
     func setLogLevel(
         _ levelName: String,
@@ -296,4 +311,22 @@ class RoasReactNative: RCTEventEmitter {
         Roas.setLogLevel(level)
         resolve(nil)
     }
+}
+
+/// An APNs device token given as hex text ("a1b2…", any case, spaces and angle
+/// brackets tolerated, as older `description` strings carried them) → its bytes,
+/// or nil when it is not hex. An FCM registration token is not hex, so passing
+/// one on iOS is refused rather than stored as a token Apple would never accept.
+func roasApnsTokenData(fromHex text: String) -> Data? {
+    let hex = text.filter { !$0.isWhitespace && $0 != "<" && $0 != ">" }
+    guard !hex.isEmpty, hex.count % 2 == 0 else { return nil }
+    var data = Data(capacity: hex.count / 2)
+    var index = hex.startIndex
+    while index < hex.endIndex {
+        let next = hex.index(index, offsetBy: 2)
+        guard let byte = UInt8(hex[index..<next], radix: 16) else { return nil }
+        data.append(byte)
+        index = next
+    }
+    return data
 }

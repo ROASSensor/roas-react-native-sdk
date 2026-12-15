@@ -163,6 +163,12 @@ export declare const Roas: {
    */
   verifyPurchase(options: RoasVerifyPurchaseOptions): Promise<void>;
   handleDeepLink(url: string): Promise<void>;
+  /**
+   * Registers the device's push token so uninstalls can be measured: the FCM registration token on
+   * Android, the APNs device token as hex text on iOS (an FCM token is rejected there with
+   * `INVALID_ARG`). Call it again whenever the token changes. A blank token resolves and does nothing.
+   */
+  registerPushToken(token: string): Promise<void>;
   setLogLevel(level: RoasLogLevelValue): Promise<void>;
   /**
    * **Android only** (native 0.1.11+; resolves without doing anything on iOS) — relay the person's
