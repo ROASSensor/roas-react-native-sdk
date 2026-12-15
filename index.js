@@ -128,7 +128,15 @@ export const Roas = {
    * referrer carries. Ignored on iOS, which has no such referrer, and when
    * omitted.
    *
-   * @param {{ publicKey: string, customerUserId?: string, baseUrl?: string, appSecret?: string, metaAppId?: string, requestTrackingAuthorization?: boolean }} options
+   * `observePurchases` is **iOS only** (iOS 15+, native RoasSensor 0.1.16+): the
+   * SDK watches the App Store and reports every purchase and renewal itself,
+   * however it was made (StoreKit, react-native-iap, or RevenueCat, which cannot
+   * set an appAccountToken), so each sale is tied to its install. Only the
+   * transaction id is sent; the amount is Apple's. Needs the App Store In-App
+   * Purchase key selected on the app's Revenue tab. Off by default; ignored on
+   * Android.
+   *
+   * @param {{ publicKey: string, customerUserId?: string, baseUrl?: string, appSecret?: string, metaAppId?: string, requestTrackingAuthorization?: boolean, observePurchases?: boolean }} options
    */
   initialize({
     publicKey,
@@ -137,6 +145,7 @@ export const Roas = {
     appSecret,
     metaAppId,
     requestTrackingAuthorization = true,
+    observePurchases = false,
   } = {}) {
     assertLinked();
     return RoasReactNative.initialize({
@@ -146,6 +155,7 @@ export const Roas = {
       appSecret,
       metaAppId,
       requestTrackingAuthorization,
+      observePurchases,
     });
   },
 

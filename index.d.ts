@@ -49,6 +49,16 @@ export interface RoasInitializeOptions {
    * at that point either way, so deferring costs nothing.
    */
   requestTrackingAuthorization?: boolean;
+  /**
+   * **iOS only** (iOS 15+, native RoasSensor 0.1.16+) — report every purchase and
+   * renewal to ROAS Sensor the moment the App Store confirms it, however it was
+   * made: StoreKit, react-native-iap, or RevenueCat (which cannot set an
+   * `appAccountToken`, so without this its sales arrive with no install behind
+   * them). Only the transaction id is sent; the amount is Apple's. Needs the App
+   * Store In-App Purchase key selected on the app's Revenue tab. Defaults to
+   * false; ignored on Android.
+   */
+  observePurchases?: boolean;
 }
 
 export interface RoasGoogleConsentOptions {

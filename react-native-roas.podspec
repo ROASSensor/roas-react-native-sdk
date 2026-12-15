@@ -68,7 +68,9 @@ Pod::Spec.new do |s|
   # its tag is the normal state between "ready" and "shipped". If `pod install`
   # says it cannot find the tag, that is what happened — mint it, don't lower
   # the pin.
-  s.dependency 'RoasSensor', '~> 0.1.15'
+  # 0.1.16 is the floor as of bridge 0.1.12: RoasReactNative.swift passes
+  # Roas.configure(observePurchases:), which 0.1.15 does not have.
+  s.dependency 'RoasSensor', '~> 0.1.16'
 
   s.swift_version = '5.9'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }

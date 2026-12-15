@@ -123,20 +123,25 @@ class RoasReactNative: RCTEventEmitter {
         // Defaults to true to match `Roas.configure`, so an app that never
         // passes the flag behaves exactly as it did before this option existed.
         let ask = options["requestTrackingAuthorization"] as? Bool ?? true
+        // Off unless JS says so, matching `Roas.configure`: an app upgrading the
+        // bridge must not start asking us about purchases it has no key for.
+        let observePurchases = options["observePurchases"] as? Bool ?? false
         if let baseUrl = options["baseUrl"] as? String {
             Roas.configure(
                 publicKey: publicKey,
                 customerUserId: customerUserId,
                 requestTrackingAuthorization: ask,
                 appSecret: appSecret,
-                baseUrl: baseUrl
+                baseUrl: baseUrl,
+                observePurchases: observePurchases
             )
         } else {
             Roas.configure(
                 publicKey: publicKey,
                 customerUserId: customerUserId,
                 requestTrackingAuthorization: ask,
-                appSecret: appSecret
+                appSecret: appSecret,
+                observePurchases: observePurchases
             )
         }
         resolve(nil)

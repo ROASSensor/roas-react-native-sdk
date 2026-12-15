@@ -504,7 +504,7 @@ find a specification for RoasSensor" until you name the source in your app's
 ```ruby
 target 'YourApp' do
   # ...
-  pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.15'
+  pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.16'
   # or, for local dev against a checkout:
   # pod 'RoasSensor', :path => '../../sdk-ios'
   use_react_native!(...)
@@ -650,6 +650,24 @@ takes the visitor id verbatim — so the method is safe to call on both, but use
 the right field for each store. Without it an App Store sale has no path at all
 back to its ad click: the revenue lands UNATTRIBUTED while the spend still
 counts, and iOS ROAS reads low enough to kill a working campaign.
+
+### iOS: report every purchase automatically (`observePurchases`, bridge 0.1.12+)
+
+```js
+await Roas.initialize({
+  publicKey: 'YOUR_PUBLIC_KEY',
+  baseUrl: 'https://core.roassensor.com',
+  observePurchases: true, // iOS 15+, native RoasSensor 0.1.16+; ignored on Android
+});
+```
+
+The native SDK then watches the App Store and reports each purchase and renewal
+itself, whichever library made it: `react-native-iap`, raw StoreKit, or
+**RevenueCat** (which, unless its `appUserID` is the visitor id, delivers every
+sale with no install behind it). Only the transaction id is sent; the amount is
+the one Apple reports. It needs the App Store **In-App Purchase key** selected on
+the app's Revenue tab, never finishes a transaction, and reports only purchases
+made after it was switched on for that install. Off by default.
 
 ### iOS: ATT timing
 
@@ -807,7 +825,7 @@ done:
   not merely skip the ATT prompt — it *terminates the app* when the prompt is
   requested, which the SDK does ~0.6s after `configure()` by default. The first
   device launch would have crashed.
-- **The Podfile's `RoasSensor` source is live**, pinned to `:tag => '0.1.15'`
+- **The Podfile's `RoasSensor` source is live**, pinned to `:tag => '0.1.16'`
   rather than commented out behind a machine-specific path. `pod install` no
   longer needs an edit first.
 - **`AppDelegate` forwards deep links** (`openURL` + `continueUserActivity`)

@@ -38,6 +38,7 @@ describe('initialize', () => {
       appSecret: 'shh',
       metaAppId: '1234567890',
       requestTrackingAuthorization: false,
+      observePurchases: true,
     });
 
     expect(native.initialize).toHaveBeenCalledTimes(1);
@@ -48,6 +49,7 @@ describe('initialize', () => {
       appSecret: 'shh',
       metaAppId: '1234567890',
       requestTrackingAuthorization: false,
+      observePurchases: true,
     });
   });
 
@@ -65,6 +67,7 @@ describe('initialize', () => {
       appSecret: undefined,
       metaAppId: undefined,
       requestTrackingAuthorization: true,
+      observePurchases: false,
     });
   });
 });
